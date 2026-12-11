@@ -31,6 +31,14 @@ python $installer --repo aEboli/interaction-design --path skills/interaction-des
 2. 将解压内容中的 `skills/interaction-design` 整个目录复制到个人技能目录。安装器默认使用 `$CODEX_HOME/skills`，未设置 `CODEX_HOME` 时使用 `~/.codex/skills`。
 3. 核对最终路径为 `<个人技能目录>/interaction-design/SKILL.md`，同级保留 `agents/` 和 `references/`。
 
+如果 Git HTTPS 连接超时，但已登录的 `gh api` 仍可用，可以在一个空目录中用 PowerShell 7.4 或更新版本下载和解压。解压后按上面的第 2、3 步完成安装。
+
+```powershell
+gh api repos/aEboli/interaction-design/zipball/main > interaction-design.zip
+if ($LASTEXITCODE -ne 0) { throw 'GitHub archive download failed.' }
+Expand-Archive -LiteralPath interaction-design.zip -DestinationPath interaction-design-source
+```
+
 安装后，在下一次对话请求中输入 `$interaction-design`。在技能列表中可按中文名 **交互设计与实现** 查找。如果仍找不到，重启 Codex 后再次检查。
 
 ## 使用示例
