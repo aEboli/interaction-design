@@ -6,23 +6,16 @@
 
 ### 在 Codex 中安装
 
-使用能读取此仓库的 GitHub 账号，并确保运行 Codex 的环境能通过 Git 访问仓库。若需要配置 HTTPS 凭据，可通过 GitHub CLI 登录。
+这是公开仓库。可直接在 Codex 对话中发送这句话，无需登录 GitHub。
 
-```sh
-gh auth login --hostname github.com --git-protocol https
-gh auth setup-git --hostname github.com
-```
+> 用 $skill-installer 从 https://github.com/aEboli/interaction-design/tree/main/skills/interaction-design 安装 interaction-design。
 
-然后在 Codex 对话中发送这句话。
-
-> 用 $skill-installer 从 https://github.com/aEboli/interaction-design/tree/main/skills/interaction-design 安装 interaction-design。请使用 Git 方法和当前 GitHub 凭据。
-
-也可以直接运行 Codex 随附的安装器。以下为 Windows PowerShell 示例，需要能运行 `python` 和 `git`。
+也可以直接运行 Codex 随附的安装器。以下为 Windows PowerShell 示例，需要能运行 `python`。
 
 ```powershell
 $codexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
 $installer = Join-Path $codexRoot 'skills/.system/skill-installer/scripts/install-skill-from-github.py'
-python $installer --repo aEboli/interaction-design --path skills/interaction-design --ref main --method git
+python $installer --repo aEboli/interaction-design --path skills/interaction-design --ref main --method download
 ```
 
 ### 手动安装
@@ -31,10 +24,10 @@ python $installer --repo aEboli/interaction-design --path skills/interaction-des
 2. 将解压内容中的 `skills/interaction-design` 整个目录复制到个人技能目录。安装器默认使用 `$CODEX_HOME/skills`，未设置 `CODEX_HOME` 时使用 `~/.codex/skills`。
 3. 核对最终路径为 `<个人技能目录>/interaction-design/SKILL.md`，同级保留 `agents/` 和 `references/`。
 
-如果 Git HTTPS 连接超时，但已登录的 `gh api` 仍可用，可以在一个空目录中用 PowerShell 7.4 或更新版本下载和解压。解压后按上面的第 2、3 步完成安装。
+也可以在空目录中运行以下 PowerShell 命令，直接下载公开 ZIP。解压后按上面的第 2、3 步完成安装。
 
 ```powershell
-gh api repos/aEboli/interaction-design/zipball/main > interaction-design.zip
+curl.exe -fL 'https://codeload.github.com/aEboli/interaction-design/zip/refs/heads/main' -o interaction-design.zip
 if ($LASTEXITCODE -ne 0) { throw 'GitHub archive download failed.' }
 Expand-Archive -LiteralPath interaction-design.zip -DestinationPath interaction-design-source
 ```
@@ -53,7 +46,7 @@ Expand-Archive -LiteralPath interaction-design.zip -DestinationPath interaction-
 
 - **更新**。安装器遇到同名目录会停止。先把个人技能目录中的 `interaction-design` 移到技能搜索路径以外备份，再按安装步骤获取 `main`。更新失败时，把备份移回原来的位置。
 - **卸载**。在 Codex 技能详情中点「卸载」，或手动移走个人技能目录下的 `interaction-design`。
-- **排错**。遇到 `Repository not found` 或鉴权错误时，确认 Codex 和终端所在环境能访问此私有仓库。找不到技能时，检查是否解压出了多一层同名目录，以及 Codex 实际使用的 `CODEX_HOME`。
+- **排错**。下载失败时，确认当前环境能连接 GitHub，或通过浏览器下载 ZIP。找不到技能时，检查是否解压出了多一层同名目录，以及 Codex 实际使用的 `CODEX_HOME`。
 
 ## 内容索引
 
